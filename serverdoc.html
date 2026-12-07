@@ -1,0 +1,680 @@
+<!-- <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/blog/"> -->
+<!doctype html>
+<html lang="ru" data-bs-theme="auto">
+  <head><script src="./assets/js/color-modes.js"></script>
+
+    <!-- SEO Метатеги -->
+<!--    <link rel="alternate" hreflang="en" href="https://monsieurfeb.github.io/serverdoc.html" />-->
+    <meta name="description" content="Документы и информация о КсюСерВере">
+    <meta name="keywords" content="КсюСерВер, KsuSerVer, сервер майнкрафт, индустриальный майнкрафт">
+    <meta name="author" content="MonsieurFeb">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (Маленькое превью для Telegram, Discord, VK) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://monsieurfeb.github.io/serverdoc.html">
+    <meta property="og:title" content="KsuSerVer Docs">
+    <meta property="og:description" content="Документы и информация о КсюСерВере">
+    <meta property="og:image" content="https://monsieurfeb.github.io/assets/brand/logo.jpg">
+
+    <!-- Twitter Card (Компактный вид summary) -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://monsieurfeb.github.io/serverdoc.html">
+    <meta name="twitter:title" content="KsuSerVer Docs">
+    <meta name="twitter:description" content="Документы и информация о КсюСерВере">
+    <meta name="twitter:image" content="https://monsieurfeb.github.io/assets/brand/logo.jpg">
+
+    <!-- Базовые метатеги для адаптивности и кодировки -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KsuSerVer Docs</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/basic/favicon.ico">
+    <link href="./assets/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      .b-example-divider {
+        width: 100%;
+        height: 3rem;
+        background-color: rgba(0, 0, 0, .1);
+        border: solid rgba(0, 0, 0, .15);
+        border-width: 1px 0;
+        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+      }
+
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+
+      .bi {
+        vertical-align: -.125em;
+        fill: currentColor;
+      }
+
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+
+      .bd-mode-toggle {
+        z-index: 1500;
+      }
+
+      .bd-mode-toggle .dropdown-menu .active .bi {
+        display: block !important;
+      }
+    </style>
+    
+    <!-- Custom styles for this template -->
+    <link href="https://fonts.googleapis.com/css?family=Playfair&#43;Display:700,900&amp;display=swap" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="assets/css/blog.css" rel="stylesheet">
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+      </symbol>
+    </svg>
+
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+      <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+              id="bd-theme"
+              type="button"
+              aria-expanded="false"
+              data-bs-toggle="dropdown"
+              aria-label="Toggle theme (auto)">
+        <svg class="bi my-1 theme-icon-active" width="1em" height="1em"><use href="#circle-half"></use></svg>
+        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+            <svg class="bi me-2 opacity-50" width="1em" height="1em"><use href="#sun-fill"></use></svg>
+            Светлая
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+            <svg class="bi me-2 opacity-50" width="1em" height="1em"><use href="#moon-stars-fill"></use></svg>
+            Тёмная
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+            <svg class="bi me-2 opacity-50" width="1em" height="1em"><use href="#circle-half"></use></svg>
+            Системная
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="aperture" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83m13.79-4l-5.74 9.94"/>
+      </symbol>
+      <symbol id="cart" viewBox="0 0 16 16">
+        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+      </symbol>
+      <symbol id="chevron-right" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+      </symbol>
+    </svg>
+
+    <div class="container">
+      <header class="border-bottom lh-1 py-3">
+        <div class="row flex-nowrap justify-content-between align-items-center">
+          <div class="col-1 pt-1">
+            <p class="lead my-1">v0.3.5</p>
+          </div>
+          <div class="col-4 text-center">
+            <a class="blog-header-logo text-body-emphasis text-decoration-none" href="#">KsuSerVer Docs</a>
+          </div>
+          <div class="col-2 d-flex justify-content-end align-items-center">
+<!--            <a class="btn btn-sm btn-outline-secondary" href="eng.html">Go to english version</a>-->
+          </div>
+        </div>
+      </header>
+
+      <div class="nav-scroller py-1 mb-3 border-bottom">
+        <nav class="nav nav-underline justify-content-between">
+<!--          <a class="nav-item nav-link link-body-emphasis" href="https://boosty.to/monsieurfeb/donate" rel="sponsored noopener noreferrer" target="_blank">Boosty</a>-->
+          <a class="nav-item nav-link link-body-emphasis" href="index.html" rel="noopener noreferrer" target="_blank">К главной</a>
+          <a class="nav-item nav-link link-body-emphasis" href="index.html" rel="noopener noreferrer" target="_blank">KsuSerVer</a>
+          <a class="nav-item nav-link link-body-emphasis" href="https://t.me/thirdBTP" rel="nofollow noopener noreferrer" target="_blank">Telegram</a>
+          <a class="nav-item nav-link link-body-emphasis" href="https://www.tiktok.com/@monsieurfeb" rel="noopener noreferrer" target="_blank">TikTok</a>
+          <a class="nav-item nav-link link-body-emphasis" href="https://www.youtube.com/@MonsieurFeb" rel="noopener noreferrer" target="_blank">YouTube</a>
+          <a class="nav-item nav-link link-body-emphasis" href="https://www.twitch.tv/monsieurfeb" rel="noopener noreferrer" target="_blank">Twitch</a>
+<!--          <a class="nav-item nav-link link-body-emphasis" href="https://modrinth.com/user/MonsieurFeb" rel="noopener noreferrer" target="_blank">Modrinth</a>-->
+<!--          <a class="nav-item nav-link link-body-emphasis" href="https://www.curseforge.com/members/MonsieurFeb/projects" rel="noopener noreferrer" target="_blank">Curseforge</a>-->
+<!--          <a class="nav-item nav-link link-body-emphasis" href="https://sketchfab.com/MonsieurFeb" rel="noopener noreferrer" target="_blank">Sketchfab</a>-->
+<!--          <a class="nav-item nav-link link-body-emphasis" href="https://ru-minecraft.ru/user/MonsieurFeb/" rel="nofollow noopener noreferrer" target="_blank">ru-minecraft.ru</a>-->
+<!--          <a class="nav-item nav-link link-body-emphasis" href="https://github.com/MonsieurFeb" rel="noopener noreferrer" target="_blank">GitHub</a>-->
+        </nav>
+      </div>
+    </div>
+
+    <main class="container">
+<!--      <div class="p-4 p-md-5 mb-4 rounded text-body-emphasis bg-body-secondary">-->
+<!--        <div class="row">-->
+<!--          <div class="col-lg-6 px-0">-->
+<!--            <h1 class="display-4 fst-italic">Приветствую всех!</h1>-->
+<!--            <p class="lead my-3">Это сайт игрока MonsieurFeb - давнего любителя Minecraft.<br>Здесь вы можете найти ссылки на мои "труды".</p>-->
+
+<!--          </div>-->
+<!--          <div class="col d-flex justify-content-center">-->
+<!--            <img src="assets/images/basic/MonsieurFeb.jpg" width="200" height="200" alt="Место под мою аву">-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <div class="row mb-2">-->
+<!--        <div class="col-md-6">-->
+<!--          <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">-->
+<!--            <div class="col p-4 d-flex flex-column position-static">-->
+<!--              <strong class="d-inline-block mb-2 text-warning-emphasis">TMUC</strong>-->
+<!--              <h3 class="mb-0">Мои сборки</h3>-->
+<!--              <p class="card-text mb-auto">Расшифровка TMUC - Tech Modpack Ultimate Collection.</p>-->
+<!--              <a href="modpacks.html" class="icon-link gap-1 icon-link-hover stretched-link">-->
+<!--                Посмотреть-->
+<!--                <svg class="bi"><use xlink:href="#chevron-right"/></svg>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="col-auto d-none d-lg-block">-->
+<!--              <img src="assets/images/basic/MyModpacksLogo.jpg" height="250" alt="Место под картику TMUC">-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <div class="col-md-6">-->
+<!--          <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">-->
+<!--            <div class="col p-4 d-flex flex-column position-static">-->
+<!--              <strong class="d-inline-block mb-2 text-primary-emphasis">TMUC-Other</strong>-->
+<!--              <h3 class="mb-0">Сборки других авторов</h3>-->
+<!--              <p class="mb-auto">Сборки не моего авторства, но те, которые я рекомендую попробовать.</p>-->
+<!--              <a href="modpacks.html#otherauthors" class="icon-link gap-1 icon-link-hover stretched-link">-->
+<!--                Посмотреть-->
+<!--                <svg class="bi"><use xlink:href="#chevron-right"/></svg>-->
+<!--              </a>-->
+<!--            </div>-->
+<!--            <div class="col-auto d-none d-lg-block">-->
+<!--              <img src="assets/images/basic/OtherModpacksLogo.jpg" height="250" alt="Место под картинку других сборок">-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+
+      <div class="row mb-2">
+        <div class="col-md-12">
+          <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+            <div class="col p-4 d-flex flex-column position-static">
+              <strong class="d-inline-block mb-2 text-success-emphasis">Наш сервер</strong>
+              <h3 class="mb-0">КсюСерВер</h3>
+              <p class="card-text mb-auto">Текушая страница освещает сервер детальнее, но можно вернуться на основную здесь</p>
+              <a href="server.html" class="icon-link gap-1 icon-link-hover stretched-link">
+                Вернуться
+                <svg class="bi"><use xlink:href="#chevron-right"/></svg>
+              </a>
+            </div>
+            <div class="col-auto d-none d-lg-block">
+              <img src="assets/images/basic/KsuSerVer.jpg" height="250" alt="Картинка КсюСерВера">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-5">
+        <div class="col-md-8">
+<!--          <article class="blog-post">-->
+<!--            <h2 class="display-5 link-body-emphasis mb-1">КсюЛаунчер</h2>-->
+<!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+<!--            <p></p>-->
+<!--            <p>Время идёт, сообщество развивается и обрастает некоторой "инфраструктурой", частью которой стал лаунчер!</p>-->
+<!--            <p>Поиграть на сервере или установить сборки TMUC с ним гораздо проще, достаточно просто выбрать сборку в лаунчере</p>-->
+<!--            <hr>-->
+<!--            <p>Скачать можно тут: <a href="https://github.com/MonsieurFeb/KsuLauncher/releases" rel="noopener noreferrer" target="_blank">GitHub</a></p>-->
+<!--          </article>-->
+
+          <article class="blog-post" id="post1">
+            <h2 class="display-5 link-body-emphasis mb-1">1. Что представляет собой сервер</h2>
+<!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p></p>
+            <p>Текущий комплекс серверов - плод труда участников <a href="http://t.me/thirdBTP" rel="nofollow noopener noreferrer" target="_blank">Третьей Передачи</a>, чьё желание поиграть вместе разрослось несколько дальше пары совместных вечеров.</p>
+            <p>Очень надеюсь что желание вайбово позалипать вместе и по-доброму будет у каждого заходящего на этот сервер.</p>
+            <p>На данный момент есть на <a href="http://t.me/thirdBTP" rel="nofollow noopener noreferrer" target="_blank">Модовый</a> сервер (который считается Основой) и сервера на атерносе: <a href="https://t.me/+EqkN-x4pjsJjMDky" rel="nofollow noopener noreferrer" target="_blank">Ванила</a> и Классик.</p>
+          </article>
+
+
+          <article class="blog-post" id="post2">
+            <h2 class="display-5 link-body-emphasis mb-1">2. Доступ</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p></p>
+            <h4>Первичный</h4>
+            <p>Для начала необходимо подать заявку - написать в <a href="http://t.me/thirdBTP?direct" rel="nofollow noopener noreferrer" target="_blank">сообщения</a> канала о желании присоединиться к серверу.</p>
+            <p>Вам ответят участники Управы (модераторы), которые предложат заполнить анкету и подскажут по возникшим вопросам.</p>
+            <p>Пожалуйста, будьте терпеливы. На сервер проходят не все, также необходимо проверить адекватность игрока и что ему можно доверять.</p>
+            <p>Игроки, заявку которых отклонили, при благоприятном поведении в чате могут получить одобрение по прошествии какого-то времени.</p>
+            <p>Айпи предоставляется после успешного допуска на сервер. Просьба никому его не сообщать, это всё равно не будет иметь смысла, зайти на сервер могут только одобренные игроки.</p>
+            <p>Важная информация, как и всегда, расположена в <a href="https://t.me/thirdBTP/1502" rel="nofollow noopener noreferrer" target="_blank">закрепе</a> канала</p>
+
+            <h4>Повторный</h4>
+            <p>После получения доступа к серверу можно будет заходить в него в любое время за одним исключением в виде Ванилы и Классика - они могут быть выключены.</p>
+            <p>Расписаний включения нет, достаточно написать в чате с просьбой запуска или написать одному из модераторов или людей с ролью “запускающий” в беседе.</p>
+            <p>В случае если игрок является старожилом, его узнают, он имеет хорошую репутацию - ему может быть предоставлен доступ на запуск.</p>
+          </article>
+
+
+          <article class="blog-post" id="post3">
+            <h2 class="display-5 link-body-emphasis mb-1">3. Философия сервера</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p>Данный сервер предназначен для игроков-строителей, шарящих за индустриальные моды (хотя в целом это не обязательно).</p>
+            <p>Сохранение инвентаря и пвп - прислушиваемся к пожеланиям игроков, но в приоритете мирная игра.</p>
+            <p>Акценты сервера на совместную и долгую игру, как если бы это была игра с друзьями. Этому есть несколько причин, например хотелось бы, чтобы между игроками были доверительные отношения, поэтому гриферы и читеры здесь не приветствуются, а сам сервер является приватным.</p>
+            <p>К тому же модовый сервер требует больше мощностей, поэтому ценятся общие фермы ресурсов, также поддерживается инфраструктура.</p>
+
+            <h4>Контент</h4>
+            <p>Приветствуется любой контент по серверу, будь то видеоролики, скриншоты, рисунки, заготовки для новостей.</p>
+            <p>Все отобранные материалы могут публиковаться на ресурсах MonsieurFeb, KsuSerVer или с личного аккаунта участника.</p>
+            <p>Также есть возможность добавить модельки в серверный ресурспак.</p>
+
+            <h4>"Вайпы"</h4>
+            <p>С некоторых пор сервер перешёл на концепцию сезонов, текущая (от 07.12.2026) информация по этому поводу:</p>
+            <p>- Сезон 2025 (Create, Immersive): 10.10.2025-31.03.2026</p>
+            <p>- 2026.1 (Mekanism, Oritech): 01.04.2026 - 26.06.2026</p>
+            <p>- 2026.2 (Фэнтези стимпанк): 26.06.2026 - 26.09.2026</p>
+            <p>- 2026.3 (Зомби апокалипсис): 26.09.2026 - 06.11.2026</p>
+            <p>- 2026.4 (SkyFactory4, Заморожен): 06.11.2026 - 20.11.2026</p>
+            <p>- 2027.1 (TerraFirmaGreg-Modern): 20.11.2026 - ???</p>
+            <p>В любом случае, цель продержаться как можно дольше. Однако если будет очевидно устаревание модов и версии или незаинтересованность игроков, возможен сброс и выбор тематики для “нового сезона”.</p>
+
+            <h4>Читы</h4>
+            <p>Дела с читами обстоят кратко - надежда на то, что игрок не будет их использовать.</p>
+            <p>По факту можно было бы их отслеживать, можно назначить модерацию, можно какие-то античиты ставить.</p>
+            <p>Но хочется верить своим игрокам, хочется играть с теми, кто честен и кто уважает других игроков. Поэтому целенаправленных проверок не будет.</p>
+            <p>Если хочется использовать какие-то вещи, которые делают игру удобнее, и при этом не мешают серверу и другим игрокам - это не возбраняется. Но если другие игроки заметят, нечестного игрока, то лучше будет забанить его от греха подальше.</p>
+            <p>Вся суть именно в том, чтобы участники сами хотели бы поддерживать порядок на сервере.</p>
+
+            <h4>Поддержка сервера</h4>
+            <p>Для основного сервера - хостинг поддерживается с пожертвований игроков.</p>
+            <p>Если Вам понравился проект и хотели бы помочь - милости <a href="http://boosty.to/monsieurfeb" rel="noopener noreferrer" target="_blank">прошу</a>! В награду получите прикольный префикс к нику.</p>
+            <p>Касаемо ванилы - приветствуется буст (глава 6) сервера, чтобы играть на нём было удобнее.</p>
+          </article>
+
+
+          <article class="blog-post" id="post4">
+            <h2 class="display-5 link-body-emphasis mb-1">4. Инфраструктура</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p>У сервера имеется некоторая система, то есть игра уже будет отличаться от типичного начала выживания в одиночном мире.</p>
+            <p>Поучаствовать в формировании инфраструктуры можно <a href="https://t.me/thirdOZON" rel="nofollow noopener noreferrer" target="_blank">здесь</a>.</p>
+            <p>Как минимум в ратуше (картинка ниже) есть ресурсы для старта (можете брать, только обязательно верните), а также комнатка картографии для ориентирования по серверу.</p>
+            <p>А как максимум - смотрите параграфы ниже.</p>
+
+            <h4>Транспортная система (и заселение)</h4>
+            <p>На сервере подразумевается логистика, который имеет сразу несколько целей:</p>
+            <p>- Путешествие между важными точками (и базами игроков)</p>
+            <p>- Доставка ресурсов между базами (в особенности на спавн)</p>
+            <p>Рассмотрите возможность заселения возле одной из логистических точек (предварительно договорившись с соседями) или предложите идею построить новую (за них отвечает Управа)</p>
+
+            <h4>Блага и потребности сервера</h4>
+            <p>Т.к. сервер сплоченный и каждый выживает не сам по себе, можно получить некоторые ресурсы, например железо, золото… и так далее, на каждый ресурс может быть построен завод. Если хотите построить какой-то завод, обсудите это с инженерами (являются частью Управы).</p>
+            <p>Кроме того, сервер имеет также список дел (глава 10), за которые можно получить награду, уточнить также можно у казначея (он тоже в Управе).</p>
+
+            <h4>Экономика</h4>
+            <p>На сервере имеется валюта (под это выделен отдельный мод), позволяющая наладить товарооборот, решить вопрос с конечными ресурсами а также добавить интереса для отношений между игроками.</p>
+            <p>Экономика значительно отличается от существующей ирл, она является необязательной (чтобы не нарушить исходный игровой процесс майнкрафта), решающей проблемы сервера (например ограниченное количество элитр из-за ограничений мира).</p>
+            <p>Она имеет приток и отток (игроки могут получить валюту за помощь серверу, которая будет взята по сути из воздуха, с другой стороны накопления валюты будут исправляться возможностью покупки например элитр и других ресурсов, при этом валюта будет уходить не в карман кому-то, а именно в никуда).</p>
+            <p>Кроме того, через данную валюту игроки могут обмениваться, строить магазины, делать различные заведения, где могут обмениваться монетками, в том числе по фану (например теоретическое кафе или магазин пластинок не является обязательным для игрока, однако это может стать довольно увлекательным и иммерсивным занятием, части некоторого своеобразного РП)</p>
+            <p>Любой игрок может принять участие в формировании экономики.</p>
+
+            <h4>Управление</h4>
+            <p>Форма управления: Меритодемократия</p>
+            <p>1. <a href="https://t.me/+givqxd3-HzcxYjhi" rel="nofollow noopener noreferrer" target="_blank">Голос</a> Народа (Прямая демократия)</p>
+            <p>В беседе «Голос» каждый игрок может предложить идею, мод или изменение в правилах. Решение принимается после открытого обсуждения и голосования - если идею поддерживает большинство участников, она идёт в реализацию.</p>
+            <p>2. <a href="http://t.me/thirdBTP?direct" rel="nofollow noopener noreferrer" target="_blank">Управа</a> (Меритократия и лояльность)</p>
+            <p>Это исполнительная власть, состоящая из проверенных игроков, доказавших свою преданность проекту делом. Управа разделена на ведомства (рекрутинг, медиа, модерация) и наделена точечными техническими правами, чтобы самостоятельно решать 90% игровых вопросов и не заставлять вас ждать.</p>
+            <p>3. <a href="http://t.me/MonsieurFeb" rel="nofollow noopener noreferrer" target="_blank">Глава</a> (Гарант системы)</p>
+            <p>Обеспечивает стабильность и безопасность. За ним остаются ключевые полномочия:</p>
+            <p>- Право Вето: Если решение "Голоса" или "Управы" представляет угрозу или нарушает базовые ценности сервера, глава может его отменить. Любое вето всегда сопровождается аргументом.</p>
+            <p>- Экстренные действия: Техническое обслуживание и срочные правила внедряются главой незамедлительно без голосования.</p>
+            <p>Они отвечают за развитие сервера, его порядок и оформление, помогают регулировать отношения на нём и поддерживать его доступность.</p>
+
+            <h4>Теперь пояснения:</h4>
+            <p>1) Голос, как в нём регулируется отбор?</p>
+            <p>Очень поощряется активное обсуждение, голосование же остаётся "индикатором", чтобы все понимали, будет ли внедрена идея. Символ для модератора, что идею необходимо внедрить - количество положительных голосов в половину от количества участников беседы (округляется в бо́льшую сторону). Для поддержания справедливости голосований внедрён запрет на голоса от участников, не состоящих в Голосе, введён кворум (это про количество голосов), а также разрешено запрашивать у админа "чистку" беседы от неактивных участников. Поощряется привлечение новых участников в Голос, как совсем новых игроков, так и тех, кто играл, но просто не состоял в Голосе.</p>
+            <p>2) Управа, меритократия и лояльность.</p>
+            <p>Участник Управы - это уважаемый игрок сервера, но не за его права, а за обязанности. По сути, он должен поддерживать стабильность работы сервера (прежде всего социальную атмосферу и порядок), за что получает больше возможностей повлиять на сервер, сделать его уютнее и живее. С одной стороны это ответственность, а с другой - уважение. К участникам Управы предъявляются повышенные требования, такие как активность, выполнение работ согласно должности и лояльность. Причём тут лояльность? Как бы то не хотелось, сервер имеет своё мировоззрение, и если человек будет иметь совершенно иное - ему будет тяжело. Именно лояльные и преданные серверу игроки формируют его костяк и становятся частью Управы.</p>
+            <p>3) Глава - какое у него место в системе?</p>
+            <p>И действительно, почему монарх, почему не диктатор? Ему же нет места в текущей системе. Ответ довольно прост, сервер - это не государство и имеет свою специфику. Необходимо где-то держать сервер, кому-то его обслуживать, снимать контент, заниматься тем, чем не занимается никто в обычном государстве. Технические аспекты (а также стратегическое видение развития проекта, ведь всё-таки глава это владелец проекта) находятся в его юрисдикции. Поэтому он выступает именно гарантом, платформой для того, на чём строится всё остальное. На нём лежит итоговая ответственность за работоспособность системы, и именно поэтому он обладает возможностями, необходимыми для её обеспечения.</p>
+          </article>
+
+
+          <article class="blog-post" id="post5">
+            <h2 class="display-5 link-body-emphasis mb-1">5. Правила</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p>Для понимания, какое поведение на сервере приветствуется, составлен список правил:</p>
+            <p>1. Самое главное правило - спрашивайте, советуйтесь с другими игроками, если хотите построить что-то особое (большие постройки, спавн, ломание бедрока): обратитесь к участникам Управы.</p>
+            <p>2. При выборе места для базы - позаботьтесь о том, чтобы она не мешала (например соседям или не будет стоять на спавне). При желании - сообщите о координатах своей базы. Это необходимо для создания транспортной системы.</p>
+            <p>3. Не ломайте постройки других игроков, заботьтесь о красоте мира.</p>
+            <p>4. Не используйте читы, лучше сообщите админу, что необходимо. (Цель сервера не ограничить игроков в читах, а собрать людей, желающих играть честно)</p>
+            <p>5. Помогайте друг другу.</p>
+            <p>6. Заботьтесь о производительности сервера, не делайте вещи, понижающие ТПС (расселяйтесь и стройте заводы поодаль друг от друга)</p>
+            <p>7. О заводах и организациях - 8,9 глава. Таблица учёта <a href="https://docs.google.com/spreadsheets/d/1RfGvC8-XOeTUYUgAWhTlSELuV84CiMNI0FMvrh4BpWk/edit?usp=sharing" rel="nofollow noopener noreferrer" target="_blank">тут</a></p>
+            <br>
+            <p>Запрещены (касается и чата и игры):</p>
+            <p>1) Ссоры, чрезмерные оскорбления, угрозы (в т.ч. религией, полом)</p>
+            <p>2) NSFW(18+) контент</p>
+            <p>3) Чрезмерный спам</p>
+            <p>4) Запрещено ЛЮБОЕ упоминание политики</p>
+            <br>
+            <p>Правила по сути чисто символические и рассчитаны на мировоззрение сервера - желание каждого игрока поддерживать доброжелательное сообщество и мирную игру.</p>
+          </article>
+
+
+          <article class="blog-post" id="post6">
+            <h2 class="display-5 link-body-emphasis mb-1">6. Буст (атернос)</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p>Сервер атернос предлагает функцию увеличения ОЗУ, поэтому был бы рад помощи!</p>
+            <p>Как бустануть сервер:</p>
+            <p>1. нажимаете "получить больше озу" (или переходите по ссылке https://aternos.medal.tv/)</p>
+            <p>2. качаете Medal</p>
+            <p>3. настраиваете (можете всё на минимум поставить, например объём занимаемого места и качество роликов, 30 секунд клип)</p>
+            <p>4. заходите в Minecraft, бегаете немного, нажимаете F8, записывается клип</p>
+            <p>5. публикуете (тут будет кнопка опубликовать, это уже опубликованное видео)</p>
+            <p>6. затем справа вверху находите брюлик</p>
+            <p>7. переходите на квест с Атерносом</p>
+            <p>8. вводите туда айпи нашего сервера (можно узнать у @MonsieurFeb) и готово. Быть владельцем или админом сервера при этом не обязательно, буст активируется через Medal</p>
+            <br>
+            <p>Готово, Вы прекрасны</p>
+            <p>Буст длится неделю, добавляет 500мб, до 5 активных бустов.</p>
+            <p>Буст обновляется и довольно легко, для это необходимо повторить пункты 4-8</p>
+          </article>
+
+
+          <article class="blog-post" id="post7">
+            <h2 class="display-5 link-body-emphasis mb-1">7. Вход с помощью телефона</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p><a href="https://pojavlauncher.app/wiki/faq/INSTALLATIONOFMODSRPWORLDS.html" rel="nofollow noopener noreferrer" target="_blank">Вики</a> pojav</p>
+            <p><a href="https://youtu.be/gPQYfBFWnCs" rel="nofollow noopener noreferrer" target="_blank">Видео-обзор</a></p>
+            <p>Текстовый <a href="https://docs.google.com/document/d/1IZb5kbNfOOJ68dZ75ypb8j3W4F09I1qXKDvhCqvSBVo/edit?usp=sharing" rel="nofollow noopener noreferrer" target="_blank">документ-пример</a></p>
+          </article>
+
+
+          <article class="blog-post" id="post8">
+            <h2 class="display-5 link-body-emphasis mb-1">8. Правила по оформлению заводов</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p>Завод - это группа механизмов (из любых модов), производящая строго один главный материал (может производить дополнительные, но обязательна их реализация и оправдано наличие). Производство происходит полностью автоматически, без участия игрока.</p>
+
+            <h4>Требования по оформлению:</h4>
+            <p>- Размеры</p>
+            <p>желательно вписать, например, в 2*2 чанка, но основное требование не делать "завод всего", важна модульность.</p>
+            <p>Ограничение действует только на механизмы, декор и здание может быть в любом формате. НЕЛЬЗЯ СТАВИТЬ ПРОИЗВОДСТВА ДРУГ НА ДРУГА, в 1 чанке может находиться строго 1 завод.</p>
+            <p>- Интерфейс</p>
+            <p>Завод должен иметь отмеченные входы и выходы (подписанные). Между заводами должны быть видны чёткие границы.</p>
+            <p>- Документация</p>
+            <p>Завод должен иметь инструкцию по управлению, включающие отключение, схему производства (что требует, что производит), возможные правила по эксплуатации и дополнительные пункты, например касаемо регулировки.</p>
+
+            <h4>Требования по безопасности:</h4>
+            <p>- Завод должен иметь возможность отключения человеком, отключение при заполнении склада завода.</p>
+            <p>Отключение должно производиться на этапе подачи на него вращения/электричества. То есть в 1-2 точках, и тоже быть отмеченным как "интерфейс", энергия это тоже требуемый ресурс для завода.</p>
+            <p>- Желательно для завода иметь известные в текущий момент оптимизации, например оптимизации производства булыжника, минимизация предметов, которые лежат в мире. Акцент не на скорость, а на стабильность работы завода.</p>
+
+            <h4>Требования по количеству заводов на человека и распределение:</h4>
+            <p>- Человеку разрешено иметь неограниченное количество заводов в рамках разумных пределов, при этом только 3 гарантированы к сохранности, остальные могут быть снесены в угоду производительности сервера, при этом гарантировано сохранение схематики завода (для теоретического возвращения на сервер)</p>
+            <p>- Игрок обязан сообщить о своём заводе (зарегистрировать). Зарегистрированные заводы будут отмечаться в <a href="https://docs.google.com/spreadsheets/d/1l9PrcwTmp4taoy9Dj_Sn3IdQiYf0hqunEX1YsAWROmM/edit?usp=sharing" rel="nofollow noopener noreferrer" target="_blank">табличке</a>, там можно отслеживать статус завода.</p>
+            <p>- Между заводами разрешены связующие звенья, например трубы для передачи материалов.</p>
+            <p>- Игроку не запрещается (но и не рекомендуется) делать дублирующие производства</p>
+            <p>- Игроку рекомендовано участвовать в товарообмене между игроками.</p>
+
+            <h4>Мастерские:</h4>
+            <p>Мастерская - это набор механизмов, ориентированный на производство небольшого количества материалов, предназначенный для повседневного использования (крафта), оптимизированный под использование игроком.</p>
+            <p>В текущий момент требования - оформление по подобию мастерской на спавне.</p>
+
+            <h4>Модерация и снос:</h4>
+            <p>- Человек из Управы имеет право получить доступ к заводу для его осмотра и выявления проблем, налагать на игрока требования по внесению изменений.</p>
+            <p>- Сносу подлежат незарегистрированные заводы, а так же те, которые не соответствуют условиям по оформлению (игрок был предупрежден, но не внёс требуемые изменения)</p>
+            <br>
+            <p>Небговорённые случаи - согласуются с Управой</p>
+          </article>
+
+
+          <article class="blog-post" id="post9">
+            <h2 class="display-5 link-body-emphasis mb-1">9. Правила создания организаций</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p style="color: red;">В настоящее время создание организаций свободно, но приветствуется сообщить о организации для записи в общий реестр.</p>
+
+            <h4>Определение организации.</h4>
+            <p>Организация - это союз двух и более игроков под единым приватом, и соблюдающий правила ниже.</p>
+
+            <h4>Название и регистрация.</h4>
+            <p>У организации должно быть название, согласованное с администрацией.</p>
+            <p>В целом разрешение на создание также должно быть рассмотрено и может быть предоставлено только игроку, имеющему репутацию на сервере.</p>
+            <p>Приват организации в Ftbteams обязан содержать её название и её цвет флага. Название привата не должно быть абсурдным</p>
+
+            <h4>Лидерство.</h4>
+            <p>Каждая организация обязана иметь конкретного лидера. Этот человек будет вести дипломатию с другими игроками и администрацией от лица всего состава.</p>
+
+            <h4>Символика и внешний вид.</h4>
+            <p>Можно придумать флаг организации и определить её официальные цвета, которые участники будут использовать в качестве знака отличия (например, на броне). Также необходимо выбрать единый шаблон отделки, который подходит вашему стилю.</p>
+            <p>Символика должна быть согласована с администрацией, чтобы не возникло ситуаций повторения.</p>
+
+            <h4>Территория.</h4>
+            <p>Территории организации могут быть любыми по размеру. Главное условие — все земли должны использоваться и не пустовать. Занимать абсурдное количество территории «про запас» не стоит.</p>
+
+            <h4>Приваты</h4>
+            <p>Игроки могут создавать приваты без вступления в организацию (правда только они сами могут там что-то делать).</p>
+            <p>Модератор может убрать приват, если он будет мешать ему выполнять его обязанность.</p>
+            <h4>Дополнительно</h4>
+            <p>- Лор</p>
+            <p>Рекомендуется определенный смысл и идея существования организации, единый архитектурный стиль построек, наличие прописанной истории.</p>
+            <p>- Размещение построек</p>
+            <p>Каждая организация имеет право возвести свою резиденцию на спавне или в любой другой точке мира. Резиденция служит местом для деловых встреч, вербовки и т. д.</p>
+            <p>Постройки организации рекомендуется размещать рядом со своей резиденцией. </p>
+            <p>Строительство вплотную к постройкам других организаций рекомендуется обсуждать с представителями той или иной организации возле которой планируете строить.</p>
+            <p>- Обеспечение участников.</p>
+            <p>Каждая организация по желанию может предоставить новобранцам базовые ресурсы, небольшую сумму денег для старта развития и место под базу.</p>
+          </article>
+
+
+          <article class="blog-post" id="post10">
+            <h2 class="display-5 link-body-emphasis mb-1">10. Список дел</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p>Текущий список - то, чем может заняться любой игрок сервера с целью сделать его лучше:</p>
+            <p>1) Изучение модификаций сервера</p>
+            <p>Моды сервера - его отличительная фишка, необязательная, но предоставляющая множество возможностей.</p>
+            <p>Поэтому советуем к изучению. О функциях модов можно спрашивать, в том числе, старожилов сервера.</p>
+            <p>2) Помощь в постройке транспортной системы</p>
+            <p>Для большего удобства перемещения игроков и/или материалов - было бы очень здорово! Обратиться можно у Управу, с целью согласовать</p>
+            <p>3) "Школы" модификаций</p>
+            <p>Думаю повышать осведомлённость игроков о данных модах, поэтому пригодится место, где каждый из механизмов мода будет наглядно показан в своём применении.</p>
+            <p>То есть, это будут стенды (3*3 или 5*5). Предлагаем построить здание под это дело.</p>
+            <p>Можете помочь материалами (пригодятся строительные материалы и материалы для механизмов).</p>
+            <p>Можно начать стройку (достраивать не обязательно, это смогут сделать другие), главное учитывать, что там будут десятки "экспонатов", к тому же стоит сделать здание модульным (чтобы его было легко достраивать)</p>
+            <p>4) Украшение спавна</p>
+            <p>Спавн открыт для других игроков! Желательно там не строить свою базу, но можно построить общественную постройку (желательно внутри указанных меток).</p>
+            <p>Или можно разровнять прилегающие земли. Уточнить всё можно в сообщениях канала.</p>
+            <p>5) Организация общественных заводов</p>
+            <p>Например для следующих материалов: булыжник, песок, древесина, железо, золото, порох, нитки, кости, слизь, тотемы, прочие материалы</p>
+            <p>6) Постройка красивых домиков на сервере в принципе.</p>
+            <p>Вы можете реализовать свои идеи!</p>
+            <p>Желательно на некотором отдалении от спавна, можете вне станций, можете на местах будущих станции (согласуйте с Управой).</p>
+            <p>Очень были бы рады, если будете делиться координатами, это позволит сохранять (в схематики) и поддерживать состояние построек в будущем.</p>
+            <p>Ограничений особо нет, главное, чтобы это было хотя бы чем-то "конструктивным".</p>
+            <p>7) Организация ивентов</p>
+            <p>Если у вас есть идея для ивента - Вы можете её реализовать! Пишите в Управу, с радостью поможем с организацией, выделим место, проведём анонс, поможем с материалами</p>
+            <p>8) Строительство филармонии - для проведения музыкальных мероприятий</p>
+            <p>9) Ваша идея, пишите также в Управу</p>
+            <br>
+            <p>(Можно также перенести дела из этого списка на доску на спавне)</p>
+          </article>
+
+
+          <article class="blog-post" id="post11">
+            <h2 class="display-5 link-body-emphasis mb-1">11. ПВЕ клан</h2>
+            <!--            <p class="blog-post-meta">Май 18, 2026</p>-->
+            <p>Это организация, в которой состоят игроки, не желающие причинять урон другому игроку. Вступить в клан может любой желающий.</p>
+            <p>(по сути гражданские)</p>
+            <p>Это гарантирует игроку защиту - пвп игрокам запрещено атаковать пве игроков. Однако это накладывает и ограничения - пве игрок не должен атаковать других игроков.</p>
+            <p>Конфликт, связанный с участием пве игрока решается Управой или Голосом. Для этого необходимо приложить доказательство (видеоматериал) с нарушением, нарушитель будет забанен. Это работает в обе стороны - нарушить правило может как пвп игрок, так и пве.</p>
+          </article>
+
+        </div>
+
+        <div class="col-md-4">
+          <div class="position-sticky" style="top: 2rem;">
+            <div>
+              <h4 class="fst-italic">Оглавление</h4>
+              <ul class="list-unstyled">
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post1">
+<!--                    <img src="assets/images/modpacks/Progressive.jpg" height="96" alt="Картинка TMUC-Progressive">-->
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">1. Что представляет собой сервер</h6>
+<!--                      <small class="text-body-secondary">Ноябрь, 2026</small>-->
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post2">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">2. Доступ</h6>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post3">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">3. Философия сервера</h6>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post4">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">4. Инфраструктура</h6>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post5">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">5. Правила</h6>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post6">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">6. Буст (атернос)</h6>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post7">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">7. Вход с помощью телефона</h6>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post8">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">8. Правила по оформлению заводов</h6>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post9">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">9. Правила создания организаций</h6>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post10">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">10. Список дел</h6>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top" href="serverdoc.html#post11">
+                    <div class="col-lg-8">
+                      <h6 class="mb-0">11. ПВЕ клан</h6>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-5 text-center text-body-secondary bg-body-tertiary">
+      <p>За основу страниц взяты шаблоны <a href="https://getbootstrap.com/" rel="noopener noreferrer" target="_blank">Bootstrap</a>.</p>
+      <p class="mb-0">
+        <a href="#">Наверх</a>
+      </p>
+    </footer>
+    <script src="./assets/dist/js/bootstrap.bundle.min.js"></script>
+
+  </body>
+</html>

@@ -6,7 +6,7 @@
     <!-- Главная страница (Хаб и новости) -->
     <url>
         <loc>https://monsieurfeb.github.io</loc>
-        <lastmod>2026-10-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.00</priority>
     </url>
@@ -14,7 +14,7 @@
     <!-- Страница со сборками TMUC -->
     <url>
         <loc>https://monsieurfeb.github.io/modpacks.html</loc>
-        <lastmod>2026-10-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.80</priority>
     </url>
@@ -22,15 +22,23 @@
     <!-- Страница КсюСерВера -->
     <url>
         <loc>https://monsieurfeb.github.io/server.html</loc>
-        <lastmod>2026-10-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.90</priority>
+    </url>
+
+    <!-- Страница Информации о КсюСерВере -->
+    <url>
+        <loc>https://monsieurfeb.github.io/server.html</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.60</priority>
     </url>
 
     <!-- Английская версия: Главная -->
     <url>
         <loc>https://monsieurfeb.github.io/eng.html</loc>
-        <lastmod>2026-10-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.50</priority>
     </url>
@@ -38,7 +46,7 @@
     <!-- Английская версия: Сборки -->
     <url>
         <loc>https://monsieurfeb.github.io/mpeng.html</loc>
-        <lastmod>2026-10-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.50</priority>
     </url>
@@ -46,7 +54,7 @@
     <!-- Английская версия: КсюСерВер -->
     <url>
         <loc>https://monsieurfeb.github.io/sveng.html</loc>
-        <lastmod>2026-10-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.50</priority>
     </url>
